@@ -23,9 +23,9 @@ pstack ships three OMP agents for its subagents. None of them has a frontmatter 
 | The `model:` line in `poteto-agent`'s file | OMP's copy has no `model:` line. Pass the role's model as the item's `model` per the Models table. Omitted, the agent runs on the parent's model. |
 | `readonly: true` | `agent: "pstack-explorer"`. Its tools are read-only (`read`, `grep`, `glob`, `find`, `ast_grep`, `web_search`), so the brief needs no "do not edit" line. |
 | `readonly: false` | `agent: "pstack-worker"`, or `poteto-agent` where the skill names it. Both keep the session's MCP tools. |
-| `environment: "cloud"` | Its own git worktree. When the `task` schema shows `isolated`, set `isolated: true` and read the patch or branch OMP reports. Otherwise create a worktree for the worker with `git worktree add` and name its path, branch, and base SHA in the brief. |
+| `environment: "cloud"` | Its own isolated copy. When the `task` schema shows `isolated`, set `isolated: true` and read the patch or branch OMP reports. Otherwise open an ovnfs checkout for the worker with `ovnfs new --name <name>`, or the copy the operator's `RULES.md` names, and give its path, branch, and base SHA in the brief. Never run plain `git worktree add`. |
 | `environment: "local"` | Omit. The worker runs on this machine in the session's working directory. |
-| `cloud_base_branch: <b>` | Tell the worker to check out `<b>` in its worktree first and record the SHA it started from. |
+| `cloud_base_branch: <b>` | Tell the worker to check out `<b>` in its copy first and record the SHA it started from. |
 | `run_in_background: true` | Omit. `task` runs in the background and delivers each result when it finishes. Call `wait` only when nothing else can proceed. Never poll. |
 | `resume` | `write agent://<id>` with the follow-up. It reaches a live agent and revives a parked one in the same session, with its context and checkout intact. Read its full result at `agent://<id>` and its transcript at `history://<id>`. Cancel one with an empty `write` to `proc://<id>/kill`. |
 | `file_attachments` | List the paths in the brief. Put a large payload in `local://<name>.md`, which parent and children share, and name that path. |
@@ -87,5 +87,5 @@ OMP has no Cursor Automations, Bugbot, Cursor cloud agents, or built-in PR tool.
 | --- | --- |
 | Cursor Automations: routines, `update_state` routine calls, `api2.cursor.sh/automations` webhooks, routine wakes, and `SendToUser` secret requests | Skip with the line. |
 | Bugbot | Bugbot comments on a GitHub PR are ordinary review threads, so triage them with the forge command that the step gives. Skip a step that starts, waits for, or configures Bugbot when the PR has no Bugbot check or comment. |
-| Cursor cloud agents | `environment: "cloud"` maps to a worktree, as in Subagent fields. Skip a step that needs the cloud agent itself, such as its dashboard status or its own machine. |
+| Cursor cloud agents | `environment: "cloud"` maps to an isolated copy, as in Subagent fields. Skip a step that needs the cloud agent itself, such as its dashboard status or its own machine. |
 | A built-in PR tool | Use the forge command that the step gives, such as `gh pr create`. Read a PR with `read pr://<number>` and its diff with `read pr://<number>/diff`. That is not a skip, so write no line. |
