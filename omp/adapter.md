@@ -21,7 +21,7 @@ pstack ships three OMP agents for its subagents. None of them has a frontmatter 
 | `subagent_type: generalPurpose` | `agent: "pstack-worker"` |
 | `poteto-agent`, `comment-sicko` | `agent: "poteto-agent"`, `agent: "comment-sicko"` |
 | The `model:` line in `poteto-agent`'s file | OMP's copy has no `model:` line. Pass the role's model as the item's `model` per the Models table. Omitted, the agent runs on the parent's model. |
-| `readonly: true` | `agent: "pstack-explorer"`. Its tools are read-only (`read`, `grep`, `glob`, `find`, `lsp`, `ast_grep`, `web_search`), so the brief needs no "do not edit" line. |
+| `readonly: true` | `agent: "pstack-explorer"`. Its tools are read-only (`read`, `grep`, `glob`, `find`, `ast_grep`, `web_search`), so the brief needs no "do not edit" line. |
 | `readonly: false` | `agent: "pstack-worker"`, or `poteto-agent` where the skill names it. Both keep the session's MCP tools. |
 | `environment: "cloud"` | Its own git worktree. When the `task` schema shows `isolated`, set `isolated: true` and read the patch or branch OMP reports. Otherwise create a worktree for the worker with `git worktree add` and name its path, branch, and base SHA in the brief. |
 | `environment: "local"` | Omit. The worker runs on this machine in the session's working directory. |

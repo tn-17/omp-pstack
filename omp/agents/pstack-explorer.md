@@ -1,7 +1,7 @@
 ---
 name: pstack-explorer
 description: Read-only pstack explorer. pstack skills spawn it where Cursor used readonly subagents. Its model comes from the task item's model or the parent session.
-tools: read, grep, glob, find, lsp, ast_grep, web_search
+tools: read, grep, glob, find, ast_grep, web_search
 ---
 
 # pstack explorer
