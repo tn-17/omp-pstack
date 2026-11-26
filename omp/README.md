@@ -12,7 +12,7 @@ Never edit an upstream file on `main`. Every OMP file lives under `omp/`, so mer
 - `main` branch: `upstream` merged with the `omp/` overlay.
 - `omp/adapter.md`: the Cursor-to-OMP map. The build copies it to `omp/dist/docs/harness/omp.md`.
 - `omp/agents/`: `pstack-worker` and `pstack-explorer`, the OMP agents pstack spawns in place of Cursor's `generalPurpose` and read-only subagents.
-- `omp/skills/`: files overlaid onto upstream skills, plus OMP-only skills upstream lacks (`dispatch`, which sends a prompt to a new omp block in Tern, and `council`, which has several agents debate an idea in rounds until they all accept one conclusion). It may add files but never replace one.
+- `omp/skills/`: files overlaid onto upstream skills, plus OMP-only skills upstream lacks (`dispatch`, which sends a prompt to a new omp block in Tern; `council`, which has several agents debate an idea in rounds until they all accept one conclusion; and `panel`, which asks several models the same question and reports where they agree and differ). It may add files but never replace one.
 - `omp/build.mjs`: checks, renders, and links the tree.
 - `omp/dist/`: the rendered tree. It is gitignored and rebuilt from scratch on every build, so never edit it.
 
