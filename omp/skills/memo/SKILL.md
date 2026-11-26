@@ -1,6 +1,6 @@
 ---
 name: memo
-description: One model writes a recommendation memo on the user's question, a second model on a different family steelmans it and then attacks it, and the author revises. Returns one tested recommendation with the critic's unresolved points quoted. Author and critic alternate between Claude Fable and GPT-6.2 Astra; the user may set either. With `cross`, runs both pairings at once (Fable authors and Astra critiques, and the reverse) and compares the two memos. Use for /memo, "write a reviewed memo", "recommend and have it critiqued", "get a second opinion on a recommendation". For several independent views use panel; for debate until every seat agrees use council.
+description: One model writes a recommendation memo on the user's question, a second model on a different family steelmans it and then attacks it, and the author revises. Returns one tested recommendation with the critic's unresolved points quoted. Author and critic alternate between Claude Fable and GPT-6.2 Astra; the user may set either. With `cross`, runs both pairings at once (Fable authors and Astra critiques, and the reverse), compares the two memos, and merges what they share. Use for /memo, "write a reviewed memo", "recommend and have it critiqued", "get a second opinion on a recommendation". For several independent views use panel; for debate until every seat agrees use council.
 ---
 
 RFC 2119 applies to MUST, SHOULD, MAY. `NEVER` = MUST NOT.
@@ -73,4 +73,4 @@ When the author or critic fails or replies off-format, send it one correction br
 7. **Differ**: each point where they disagree, quoting both sides.
 8. **Only one has**: points one memo makes that the other does not address.
 
-NEVER merge the two memos into one or pick between them. When the user asks for a merge, give it as your own view under its own heading.
+9. **Merged**: one recommendation built only from items 6 and 8. Take every "Both recommend" point. Take an "Only one has" point when the other memo does not contradict it. Tag every line with its source (`both`, `Fable memo`, `Astra memo`). Each "Differ" point stays out of the merge and is listed under it as an open choice for the user, with both sides quoted. Label the section "Moderator's merge — not reviewed by either critic". Add nothing that neither memo says.
