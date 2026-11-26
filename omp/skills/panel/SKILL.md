@@ -1,6 +1,6 @@
 ---
 name: panel
-description: Ask several models the same question at once and report where they agree and differ, without ranking or blending their answers. Defaults to GPT-6.2 Astra and Claude Fable; the user may name other models, including tagged agents such as `<model agent="m1" name="GPT-6.2 Astra"/>`. Use for /panel, "ask fable and astra for their input", "get input from several models", "what do the models think". Not for debate until agreement (council) or for code changes (arena, swarm).
+description: Ask several models the same question at once and report where they agree and differ, without ranking or blending their answers. GPT-6.2 Astra and Claude Fable always answer; the user may add models, including tagged agents such as `<model agent="m2" name="GPT-6.2 Sol"/>`. Use for /panel, "ask fable and astra for their input", "get input from several models", "what do the models think". Not for debate until agreement (council) or for code changes (arena, swarm).
 ---
 
 RFC 2119 applies to MUST, SHOULD, MAY. `NEVER` = MUST NOT.
@@ -10,12 +10,9 @@ You run a **panel**: one question, several models, independent answers, one comp
 ## 1. Read the invocation
 
 - **Question.** Everything the user wrote besides the model list is the question: the topic, the details, and any files or links. Keep it verbatim.
-- **Models.** One panelist per model, in the order given, duplicates removed.
-  - Tagged agents, such as `<model agent="m1" name="GPT-6.2 Astra"/>`: spawn `agent: "m1"` with no `model` field. The tag pins the model.
+- **Models.** Astra (`openai-codex/gpt-6.2-astra:high`) and Fable (`anthropic/claude-fable-5-2:high`) are always on the panel, each on `pstack-explorer`. Every model the user names is added to them, one panelist per model. A named model that is Astra or Fable is already seated: NEVER spawn it twice.
+  - Tagged agents, such as `<model agent="m2" name="GPT-6.2 Sol"/>`: spawn `agent: "m2"` with no `model` field. The tag pins the model.
   - Plain names, such as "opus" or "sol": spawn `agent: "pstack-explorer"` with `model` set to the matching selector from the `task` schema's approved list. A name matching no approved model, or more than one: say so and ask. NEVER substitute.
-  - No models named: the defaults, `openai-codex/gpt-6.2-astra:high` and `anthropic/claude-fable-5-2:high`, each on `pstack-explorer`.
-  - Models named: they replace the defaults. When the user says "also" or "plus", add the defaults to them.
-- **Same family.** When every panelist is one vendor (two GPT models, or Claude and Fable), say so in one line before spawning. Same-family models share blind spots.
 
 ## 2. Brief
 
