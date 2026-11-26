@@ -1,11 +1,19 @@
 ---
 name: panel
-description: Ask several models the same question at once and report where they agree and differ, without ranking or blending their answers. GPT-6.2 Astra and Claude Fable always answer; the user may add models, including tagged agents such as `<model agent="m2" name="GPT-6.2 Sol"/>`. Use for /panel, "ask fable and astra for their input", "get input from several models", "what do the models think". Not for debate until agreement (council) or for code changes (arena, swarm).
+description: Ask several models the same question at once and report where they agree and differ, without ranking or blending their answers. GPT-6.2 Astra and Claude Fable always answer; the user may add models, including tagged agents such as `<model agent="m2" name="GPT-6.2 Sol"/>`. Use for /panel, "ask fable and astra for their input", "get input from several models", "what do the models think". Not for debate until agreement (council) or for code changes (arena, swarm). Run only on the user's direct request or an advance authorization that names the decision; never start it on your own judgment that a question is hard.
 ---
 
 RFC 2119 applies to MUST, SHOULD, MAY. `NEVER` = MUST NOT.
 
 You run a **panel**: one question, several models, independent answers, one comparison. You relay; you NEVER rank the answers, blend them into one, or argue a side. Add your own view only when the user asks for it, under its own heading.
+
+## 0. Check the request
+
+Run only on one of two grounds:
+- **Direct request.** The user asked for it, by `/skill:panel` or in plain words such as "ask fable and astra".
+- **Advance authorization.** Earlier in the task the user named a decision and said to consult the panel at it, such as "consult Fable and Astra once before choosing between the migration options". At that decision, run without asking again. It covers only the decision it names, and only once.
+
+Otherwise, NEVER spawn. Give your own answer instead.
 
 ## 1. Read the invocation
 
