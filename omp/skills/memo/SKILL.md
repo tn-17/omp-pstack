@@ -1,6 +1,6 @@
 ---
 name: memo
-description: One model writes a recommendation memo on the user's question, a second model on a different family steelmans it and then attacks it, and the author revises. Returns one tested recommendation with the critic's unresolved points quoted. Author and critic alternate between Claude Fable and GPT-6.2 Astra; the user may set either. Use for /memo, "write a reviewed memo", "recommend and have it critiqued", "get a second opinion on a recommendation". For several independent views use panel; for debate until every seat agrees use council.
+description: One model writes a recommendation memo on the user's question, a second model on a different family steelmans it and then attacks it, and the author revises. Returns one tested recommendation with the critic's unresolved points quoted. Author and critic alternate between Claude Fable and GPT-6.2 Astra; the user may set either. With `cross`, runs both pairings at once (Fable authors and Astra critiques, and the reverse) and compares the two memos. Use for /memo, "write a reviewed memo", "recommend and have it critiqued", "get a second opinion on a recommendation". For several independent views use panel; for debate until every seat agrees use council.
 ---
 
 RFC 2119 applies to MUST, SHOULD, MAY. `NEVER` = MUST NOT.
@@ -10,13 +10,14 @@ You run a **memo**: one author, one critic, one revision. You relay; you NEVER w
 ## 1. Read the invocation
 
 - **Question.** Everything the user wrote besides the model choices is the question: the decision, the details, any position the user holds, and any files or links. Keep it verbatim.
-- **Models.** The author and the critic MUST be different models.
+- **Models.** The author and the critic MUST be different models. When the user sets both to the same model, say so and ask; NEVER pick one silently.
   - The user MAY set either with `author <model>` or `critic <model>`, where `<model>` is a tagged agent such as `<model agent="m2" name="GPT-6.2 Sol"/>` or a plain name such as "opus".
   - A tagged agent spawns as `agent: "m2"` with no `model` field. A plain name spawns as `agent: "pstack-explorer"` with `model` set to the matching selector from the `task` schema's approved list. A name matching no approved model, or more than one: say so and ask. NEVER substitute.
   - Unset roles come from the pair Fable (`anthropic/claude-fable-5-2:high`) and Astra (`openai-codex/gpt-6.2-astra:high`), each on `pstack-explorer`.
     - Both unset: read `~/.omp/agent/memo-rotation`, which holds the last default author (`fable` or `astra`). The other one authors now, and the remaining one critiques. A missing file means Fable authors. After spawning, write the new author's name to the file.
-    - One set: the other role takes whichever of Fable and Astra is from a different vendor than the set model (Fable is Anthropic, Astra is OpenAI).
+    - One set: the other role takes whichever of Fable and Astra is from a different vendor than the set model (Fable is Anthropic, Astra is OpenAI). When both are, as with a Gemini model, use the one the rotation file would pick now, without updating the file.
   - When the user sets both to one vendor, say so in one line before spawning. Same-vendor critics share the author's blind spots.
+- **Cross.** When the user writes `cross`, run two memos at once with opposite pairings: one where the first model authors and the second critiques, and one where the second authors and the first critiques. The models are Fable and Astra, or the user's `author` and `critic` choices. Cross ignores and does not update the rotation file. It costs twice a single memo.
 
 ## 2. Context
 
@@ -56,6 +57,8 @@ Send the critic's reply to the author with `write agent://<Author name>`: "Revis
 
 When the author or critic fails or replies off-format, send it one correction brief. If it fails again, report what you have and name the missing step. NEVER retry with another model.
 
+**In cross mode**, run steps 3–5 for both pairings in parallel: spawn both authors in one `task` call (`name: "Author<Model>"`, such as `AuthorFable`), then both critics in one call (`CriticAstra`, `CriticFable`), then both revisions. Each critic is a fresh agent: it sees only the memo it critiques, never the other pairing's memo. The two authors never see each other's memo.
+
 ## 6. Report
 
 1. **Recommendation**: the revised memo, verbatim.
@@ -63,3 +66,11 @@ When the author or critic fails or replies off-format, send it one correction br
 3. **Unresolved**: each refused point, quoting the critic's point and the author's reason side by side. NEVER decide which is right.
 4. **Verdict**: the critic's verdict on the first draft, verbatim. Say plainly that the critic did not review the revision.
 5. **Models**: author and critic with the model that actually ran each, from the result's resolved-model badge or `history://<name>`.
+
+**In cross mode**, give items 1–5 for each pairing, labeled by pairing ("Fable authors, Astra critiques"). Then compare the two revised memos:
+
+6. **Both recommend**: points both revised memos make, quoting each.
+7. **Differ**: each point where they disagree, quoting both sides.
+8. **Only one has**: points one memo makes that the other does not address.
+
+NEVER merge the two memos into one or pick between them. When the user asks for a merge, give it as your own view under its own heading.
