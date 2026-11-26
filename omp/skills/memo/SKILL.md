@@ -1,11 +1,11 @@
 ---
 name: memo
-description: One model writes a recommendation memo on the user's question, a second model on a different family steelmans it and then attacks it, and the author revises. Returns one tested recommendation with the critic's unresolved points quoted. Author and critic alternate between Claude Fable and GPT-6.2 Astra; the user may set either. With `cross`, runs both pairings at once (Fable authors and Astra critiques, and the reverse), compares the two memos, and merges what they share. Use for /memo, "write a reviewed memo", "recommend and have it critiqued", "get a second opinion on a recommendation". For several independent views use panel; for debate until every seat agrees use council.
+description: One model writes a recommendation memo on the user's question, a second model on a different family steelmans it and then attacks it, and the author revises. Returns one tested recommendation with the critic's unresolved points quoted. Author and critic alternate between Claude Fable and GPT-6.2 Astra; the user may set either. With `cross`, runs both pairings at once (Fable authors and Astra critiques, and the reverse), compares the two memos, and merges what they don't dispute. Use for /memo, "write a reviewed memo", "recommend and have it critiqued", "get a second opinion on a recommendation". For several independent views use panel; for debate until every seat agrees use council.
 ---
 
 RFC 2119 applies to MUST, SHOULD, MAY. `NEVER` = MUST NOT.
 
-You run a **memo**: one author, one critic, one revision. You relay; you NEVER write the memo, add critique of your own, or settle a dispute between author and critic. Add your own view only when the user asks for it, under its own heading.
+You run a **memo**: one author, one critic, one revision. You relay; you NEVER write the memo, add critique of your own, or settle a dispute between author and critic. The one exception is cross mode's merge (section 6, item 9), which you assemble only from the two memos' own text. Add your own view only when the user asks for it, under its own heading.
 
 ## 1. Read the invocation
 
@@ -69,8 +69,11 @@ When the author or critic fails or replies off-format, send it one correction br
 
 **In cross mode**, give items 1–5 for each pairing, labeled by pairing ("Fable authors, Astra critiques"). Then compare the two revised memos:
 
-6. **Both recommend**: points both revised memos make, quoting each.
+6. **Both recommend**: points both revised memos make, quoting each. Two models agreeing can mean they share a blind spot; say so when this list carries the merge.
 7. **Differ**: each point where they disagree, quoting both sides.
 8. **Only one has**: points one memo makes that the other does not address.
 
-9. **Merged**: one recommendation built only from items 6 and 8. Take every "Both recommend" point. Take an "Only one has" point when the other memo does not contradict it. Tag every line with its source (`both`, `Fable memo`, `Astra memo`). Each "Differ" point stays out of the merge and is listed under it as an open choice for the user, with both sides quoted. Label the section "Moderator's merge — not reviewed by either critic". Add nothing that neither memo says.
+9. **Merged**: labeled "Moderator's merge — not reviewed by either critic". Add nothing that neither memo says, and tag every line with its source (`both`, `Fable memo`, `Astra memo`).
+   - **Same main recommendation** (the two `RECOMMENDATION` paragraphs pick the same option): write one recommendation from every "Both recommend" point plus each "Only one has" point that holds whichever way the "Differ" points are settled. List the rest under the "Differ" point they depend on.
+   - **Different main recommendations**: write no single recommendation, and say why. Give the common ground (the "Both recommend" points that hold under either option), then each option with the points that belong to it, and leave the choice to the user.
+   - Each "Differ" point stays out of the merge and is listed under it as an open choice for the user, with both sides quoted.
