@@ -73,7 +73,7 @@ When the author or critic fails or replies off-format, send it one correction br
 7. **Differ**: each point where they disagree, quoting both sides.
 8. **Only one has**: points one memo makes that the other does not address.
 
-9. **Merged**: labeled "Moderator's merge — not reviewed by either critic". Add nothing that neither memo says, and tag every line with its source (`both`, `Fable memo`, `Astra memo`).
+9. **Merged**: labeled "Moderator's merge — not reviewed by either critic". Add nothing that neither memo says, and tag every line with its source (`both`, or `<author model> memo`, such as `Fable memo`).
    - **Same main recommendation** (the two `RECOMMENDATION` paragraphs pick the same option): write one recommendation from every "Both recommend" point plus each "Only one has" point that holds whichever way the "Differ" points are settled. List the rest under the "Differ" point they depend on.
    - **Different main recommendations**: write no single recommendation, and say why. Give the common ground (the "Both recommend" points that hold under either option), then each option with the points that belong to it, and leave the choice to the user.
    - Each "Differ" point stays out of the merge and is listed under it as an open choice for the user, with both sides quoted.

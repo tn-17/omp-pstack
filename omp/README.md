@@ -53,3 +53,15 @@ The build also fails when a skill's frontmatter `name` differs from its folder n
 ## Using it
 
 Start each task with `/skill:poteto-mode`. Every pstack skill runs as `/skill:<name>`, and `/skill:poteto-help` explains the catalog.
+
+## Asking several models
+
+Three OMP-only skills put more than one model on a question. Pick by what you need back.
+
+| Skill | Use when | You get | Cost |
+| --- | --- | --- | --- |
+| `/skill:panel <question>` | You want a range of views, or to see where models disagree. | Each model's independent answer, then what they agree on, where they differ (quoted), and points only one raised. No ranking or blending. | One reply per model. Astra and Fable always answer; name more to add them. |
+| `/skill:memo <question>` | You want one recommendation you can act on, tested by a critic. | A memo from one model, steelmanned and attacked by a model from another vendor, then revised, with the critic's unresolved points quoted. Add `cross` to run both pairings and get a comparison and merge of the two memos. | Three replies; about twice that with `cross`. Author and critic alternate between Fable and Astra; set either with `author <model>` or `critic <model>`. |
+| `/skill:council <question>` | A costly decision where you want independent positions argued against each other, and to know whether every seat endorses one exact text. | Rounds of rebuttal, a challenge, and a ballot: a conclusion every seat accepted, or no consensus with the dissent quoted. You answer questions along the way. | The highest. Its first two runs cost $4.89 and $8.81 in seat tokens and took 15–25 minutes. |
+
+Start with a panel when you are still exploring, use a memo once you have a direction to test, and save council for decisions where agreement on wording matters. Panel and memo can start from plain requests such as "ask fable and astra for their input"; council starts only from `/skill:council`.
